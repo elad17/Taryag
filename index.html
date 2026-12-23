@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>תרי״ג שלי</title>
+<meta name="description" content="כמה מתרי״ג המצוות שייכות לך היום? שאלון קצר, תמונה אישית ותוכנית עבודה. בלי הרשמה.">
+<meta property="og:title" content="תרי״ג שלי">
+<meta property="og:description" content="כמה מתרי״ג המצוות שייכות לך היום?">
+<meta name="theme-color" content="#6d0a24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Frank;src:url(frank.woff2);font-weight:300 900;font-display:swap}
+@font-face{font-family:Asst;src:url(assistant.woff2);font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c070d);--ink:light-dark(#2b0911,#fdeeee);--soft:light-dark(#fbe9e6,#34101a);--mute:light-dark(#74454f,#d9aab2);--red:light-dark(#8c1030,#e0506f);--on:light-dark(#fff,#1c070d);--line:light-dark(#e3bfc0,#5d2734);--s4:light-dark(#8c1030,#f0597a);--s3:light-dark(#c94a5f,#b93f5b);--s2:light-dark(#eba49d,#85394a);--s1:light-dark(#ead7d3,#4b2a32);--fig:light-dark(#6b3587,#b47fd0);--honey:light-dark(#e8a020,#f0b548);--stone:light-dark(#cbbfb8,#5f5254);--olive:light-dark(#6f8a2c,#a5c15a);--grape:light-dark(#3f4fa8,#8d9cf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Asst,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Frank,"David Libre",David,serif;line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,60px)}h2{font-size:clamp(28px,5vw,40px)}h3{font-size:22px}p{margin:0;max-width:62ch}
+button{font:600 17px/1.3 Asst,Arial,sans-serif;min-height:48px;padding:10px 20px;border-radius:10px;border:2px solid var(--red);background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--red);color:var(--on)}button.link{border:0;background:none;padding:8px 4px;text-decoration:underline;color:inherit;font-weight:500}
+button[aria-pressed=true]{background:var(--red);color:var(--on)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #f0907c;outline-offset:3px}h2:focus{outline:0}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mute{color:var(--mute);font-size:16px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#6d0a24;color:#fff}header .w{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 18px;padding-block:6px}
+header b{font:700 23px Frank,David,serif}
+nav{display:flex;gap:4px 18px;flex-wrap:wrap}nav button.link{min-height:44px;font-size:16px;text-decoration:none}nav button[aria-current=true]{text-decoration:underline;text-underline-offset:6px}
+#top{background:#8c1030;color:#fff;overflow:hidden}
+#top .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:clamp(20px,4vw,44px)}
+#top p{margin-top:14px;font-size:18px;color:#ffe3df}#pom{width:100%;max-height:min(56vh,460px);display:block}
+#top button{margin-top:22px;border-color:#fff}#top .go{background:#fff;color:#7a0c29}#top button.link{border:0}
+#top.small .w{grid-template-columns:minmax(0,1fr) 104px;padding-block:12px}#top.small #pom{height:112px}#top.small h1{font-size:28px}#top.small p{margin-top:4px;font-size:16px}
+#bar{height:8px;background:#5b081e}#bar i{display:block;height:100%;background:#ffb3a5;transition:width .25s}
+@media(max-width:600px){#top .w{grid-template-columns:minmax(0,1fr)}#top #pom{max-height:270px;order:-1}#top.small #pom{order:0}}
+</style>
+<header><div class="w"><b>תרי״ג שלי</b><nav id="nav"></nav></div></header>
+<section id="top"><div class="w"><div id="lead"><h1>כמה מתרי״ג המצוות אפשר לקיים היום?</h1><p>שבע שאלות קצרות, ומיד רואים אילו מצוות שייכות לך. בלי הרשמה: התשובות נשמרות רק במכשיר הזה.</p></div>
+<svg id="pom" viewBox="0 0 400 400" role="img" aria-label="רימון פתוח. כל גרעין הוא מצווה מהשאלון"><path d="M152 78 138 14l34 26 28-34 28 34 34-26-14 64z" fill="#d93a50"/><path d="M200 6v72h48l14-64-34 26z" fill="#b32640"/><path d="M200 60c104-14 172 62 168 158-4 98-76 168-168 168S36 316 32 218C28 122 96 46 200 60z" fill="#d93a50"/><path d="M200 60c104-14 172 62 168 158-4 98-76 168-168 168 80-28 124-92 124-170 0-76-44-138-124-156z" fill="#b32640"/><path d="M64 176c6-34 26-62 56-78" stroke="#f58a8d" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M200 94c78-10 134 46 132 124-3 78-58 134-132 134S71 296 68 218c-2-78 54-134 132-124z" fill="#ffe9d6"/><g id="seeds"></g></svg></div><div id="bar"><i style="width:0"></i></div></section>
+<style>
+main{padding-block:clamp(24px,4vw,48px) 60px;min-height:46vh}main>.w>*+*{margin-top:18px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.opts button{text-align:start;min-height:56px}
+.scale{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}.scale button{min-height:64px;padding:8px}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px;max-width:70ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-block:2px solid var(--ink);padding-block:18px}.facts b{display:block;font:700 clamp(34px,7vw,56px)/1 Frank,David,serif;color:var(--red)}
+.cat{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 70px;gap:14px;align-items:center;padding-block:7px}.track{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--s1)}.track i{display:block}.cat span:last-child{font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}.key i,.dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}.steps article{background:var(--soft);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}.steps .row{margin-top:auto}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:13px 0;font-weight:700;font-size:18px}details ul{margin:0 0 16px;padding:0;list-style:none}details li{padding:7px 0}
+.sr{border-top:1px solid var(--line);padding-block:20px;display:grid;gap:8px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.sr ul{margin:8px 0;padding-inline-start:20px}
+textarea{width:100%;min-height:92px;font:16px/1.5 Asst,Arial,sans-serif;padding:10px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink)}
+label.ck{display:flex;gap:10px;align-items:center;min-height:44px}input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+footer{background:var(--soft);padding-block:24px}footer p{font-size:15px}
+@media(max-width:600px){.scale{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.cat .track{grid-column:1/-1;grid-row:2}}
+.seg{display:flex;height:46px;border-radius:12px;overflow:hidden}.seg i{display:block}
+.four{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}.four div{border-radius:14px;padding:18px;color:#fff}.four b{display:block;font:700 52px/1 Frank,David,serif}.four .hon{color:#2b0911}
+.gauges{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}.gauges svg{width:100%;max-width:170px;display:block;margin:auto}.gauges text{font:700 27px Frank,David,serif;fill:var(--ink);text-anchor:middle}
+.ins{margin:0;padding:0;list-style:none;display:grid;gap:10px}.ins li{background:var(--soft);border-radius:12px;padding:14px 18px}
+.band2{background:#8c1030;color:#fff;border-radius:16px;padding:26px}.band2 p{margin:10px 0 18px}.band2 button{background:#fff;color:#7a0c29;border-color:#fff}
+</style>
+<main><div class="w" id="app"></div></main>
+<footer><div class="w"><p>טיוטה שממתינה לבדיקת רב. האתר נועד ללימוד ולהיכרות. הוא אינו פוסק הלכה, ואינו מודד את ערכו של אדם. בכל שאלה מעשית פונים לרב.</p></div></footer>
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='taryag1',TYPE={a:'עשה',l:'לא תעשה',r:'דרבנן או מנהג'};
+const ANS=[[4,'קבוע'],[3,'לרוב'],[2,'לפעמים'],[1,'עדיין לא']],ALT=[[0,'לא יודע'],[-1,'לא רלוונטי לי']];
+const NAME=Object.fromEntries([...ANS,...ALT]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const blank=()=>({v:'home',p:{},pi:0,a:{},i:0,plan:{},skip:[],notes:{},ok:{}});
+let S=blank(),msg='';
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mm=q=>typeof q.m==='function'?q.m(S.p):q.m;
+const ready=()=>PROFILE.every(x=>x.multi||S.p[x.k]!=null);
+const fits=q=>!q.w||q.w.f(S.p);
+const list=()=>Q.filter(fits);
+const LAND=['trumot','chala','kilaim','shmita'],HUE={emuna:'fig',tefila:'grape',shabbat:'red',moed:'honey',kashrut:'olive',home:'s3',money:'fig',people:'red',family:'honey',land:'olive'};
+const ALL={a:77,l:194,e:26};
+// מצווה שלא מוצגת: האם בגלל מצב החיים (יכול להשתנות) או בגלל מי שאני
+const byLife=q=>['s','m','d','w'].some(fam=>q.w.f({...S.p,fam,kids:'b',items:['roof','emp','biz','garden','pet']}));
+function able(){
+  const r={never:613-297,not:0,life:0,a:ALL.a,l:ALL.l,e:ALL.e,notQ:[],lifeQ:[]};
+  if(S.p.loc!=='il'){r.not+=26;r.e=0}
+  for(const q of Q){if(fits(q))continue;const life=byLife(q);r[life?'lifeQ':'notQ'].push(q);const ld=LAND.includes(q.id);if(ld&&S.p.loc!=='il')continue;
+    for(const m of (typeof q.m==='function'?q.m(S.p):q.m)){if(m[2]==='r')continue;r[ld?'e':m[2]]--;r[life?'life':'not']++}}
+  r.can=r.a+r.l+r.e;return r;
+}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+
+function seeds(all){
+  let c=[];
+  if(Array.isArray(all))c=all;
+  else if(all)c=Array(150).fill(4);
+  else for(const q of list())for(const m of mm(q))c.push(S.a[q.id]??0);
+  const n=c.length||1,col={4:'#a80f35',3:'#d9455f',2:'#f09a98',1:'#f7cdbd',0:'#f7cdbd','-1':'#f7e2d0',L:'#6b3587',N:'#e8a020',Z:'#d3c4b8'};
+  const r=118/Math.sqrt(n);
+  $('seeds').innerHTML=c.map((v,i)=>{const d=118*Math.sqrt((i+.5)/n),t=i*2.39996,x=200+d*Math.cos(t),y=222+d*Math.sin(t);
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(t*57.3+90).toFixed(0)}) scale(${(r/10).toFixed(2)})"><path d="M0-9C6-6 8 0 7 4 5 10-5 10-7 4-8 0-6-6 0-9z" fill="${col[v]}"/>${v>1?'<ellipse cx="-2.5" cy="1" rx="1.6" ry="3" fill="#fff" opacity=".45"/>':''}</g>`}).join('');
+}
+function lead(t,p,small,pct){$('top').className=small?'small':'';$('lead').innerHTML=`<h1>${t}</h1><p>${p}</p>`;$('bar').firstElementChild.style.width=(pct||0)+'%'}
+function nav(){
+  const v=[['home','התחלה'],['can','מה אני יכול'],['quiz','שאלון עומק'],['result','איפה אני עומד'],['src','לעיון הרב']];
+  $('nav').innerHTML=v.map(([k,t])=>`<button class="link" data-go="${k}" aria-current="${S.v===k||(k==='can'&&S.v==='profile')}">${t}</button>`).join('');
+}
+function home(){
+  const n=Object.keys(S.a).length,r=ready();
+  lead('כמה מתרי״ג המצוות אפשר לקיים היום?','שבע שאלות קצרות, ומיד רואים אילו מצוות שייכות לך. בלי הרשמה: התשובות נשמרות רק במכשיר הזה.');
+  $('lead').insertAdjacentHTML('beforeend',`<div class="row"><button class="go" data-go="${n?'result':'can'}">${n?'לתמונה שלי':r?'לדשבורד שלי':S.pi?'להמשיך מאיפה שעצרתי':'מתחילים'}</button></div>`);
+  seeds(1);
+  $('app').innerHTML=`<h2>איך זה עובד</h2><div class="steps"><article><h3>היכרות קצרה</h3><p>כהן, לוי או ישראל, עדה, מקום מגורים, משפחה ובית. כדקה.</p></article><article><h3>מה אני יכול</h3><p>דשבורד ראשון: כמה מתוך 613 שייכות לך היום, וכמה לא ולמה.</p></article><article><h3>איפה אני עומד</h3><p>שאלון עומק על אורח החיים, אחוזי קיום, תובנות ותוכנית עבודה ל־12 שבועות.</p></article></div>
+  <p>חלק גדול מהמצוות תלוי בבית המקדש, במלך או בכהונה, ולכן אי אפשר לקיים היום את כל 613. זו לא חולשה של אף אחד.</p>
+  ${n||S.pi?`<div class="row"><button data-act="ask">מחיקת התשובות והתחלה מחדש</button></div><div class="note" id="sure" hidden>למחוק את האפיון, התשובות והתוכנית? הערות הרב יישארו. <button class="link" data-act="wipe">כן, למחוק</button> <button class="link" data-act="nowipe">ביטול</button></div>`:''}`;
+}
+const pc=(a,b)=>b?Math.round(a/b*100):0;
+const LIKE=q=>`<li><b>${q.q}</b><br><span class="mute">חלה על: ${q.w.t}</span></li>`;
+function can(){
+  if(!ready()){S.v='profile';return draw()}
+  const r=able(),n=Object.keys(S.a).length;
+  lead(`כ־${r.can} מצוות שייכות לך היום`,`שהן כ־${pc(r.can,613)}% מתרי״ג המצוות. כל גרעין ברימון הוא מצווה אחת.`,0,100);
+  seeds([...Array(r.can).fill(4),...Array(r.life).fill('L'),...Array(r.not).fill('N'),...Array(r.never).fill('Z')]);
+  const G=[['can','red','שייכות לך היום','#8c1030',''],['life','fig','תלויות במצב החיים, ויכולות להצטרף בעתיד','#6b3587',''],['not','honey','לא חלות עליך לפי האפיון','#e8a020','hon'],['never','stone','אינן נוהגות היום, רובן תלויות במקדש','#cbbfb8','hon']];
+  $('app').innerHTML=`<h2>613 המצוות, מנקודת המבט שלך</h2><div class="seg" aria-hidden="true">${G.map(g=>`<i style="width:${r[g[0]]/6.13}%;background:var(--${g[1]})"></i>`).join('')}</div>
+  <div class="four">${G.map(g=>`<div class="${g[4]}" style="background:${g[3]}"><b>${r[g[0]]}</b>${g[2]}</div>`).join('')}</div>
+  <h2>מה יש בתוך ה־${r.can}</h2><div>${[['מצוות עשה',r.a,77,'red'],['מצוות לא תעשה',r.l,194,'grape'],['תלויות בארץ',r.e,26,'olive']].map(([t,x,y,c])=>`<div class="cat"><b>${t}</b><div class="track"><i style="width:${x/y*100}%;background:var(--${c})"></i></div><span>${x}/${y}</span></div>`).join('')}</div>
+  <p class="mute">יש כאן שתי חלוקות שונות: עשה מול לא תעשה, ותלויות בארץ מול מצוות שנוהגות בכל מקום. גם בתוך התלויות בארץ יש עשה ולא תעשה, ולכן הן מוצגות בשורה נפרדת ולא נספרות פעמיים.</p>
+  <div class="band2"><h2>ועכשיו: כמה מהן כבר חלק מהחיים שלך?</h2><p>${n?'כבר התחלת. אפשר להמשיך בדיוק מאותו מקום.':`שאלון עומק של ${list().length} שאלות קצרות. בסוף מחכים אחוזי קיום, תובנות ותוכנית עבודה אישית. אפשר לעצור ולהמשיך.`}</p><button data-go="quiz">${n?'להמשיך בשאלון העומק':'לשאלון העומק'}</button></div>
+  <div>${r.lifeQ.length?`<details><summary>מה יכול להצטרף כשהמצב ישתנה</summary><ul>${r.lifeQ.map(LIKE).join('')}</ul></details>`:''}${r.notQ.length?`<details><summary>מה לא חל עליך, ולמה</summary><ul>${r.notQ.map(LIKE).join('')}</ul></details>`:''}
+  <details><summary>איך חושבו המספרים?</summary><p>נקודת המוצא היא המניין המקובל על פי "ספר המצוות הקצר" של החפץ חיים: 77 מצוות עשה ו־194 לא תעשה שנוהגות בזמן הזה, ועוד 26 התלויות בארץ, שנוספו לרשימה בנספח. מהן הורדנו את המצוות שבמאגר שאינן חלות לפי האפיון שלך. זה אומדן: המאגר עדיין לא כולל את כל המצוות, והוא ממתין לבדיקת רב.</p></details></div>
+  <div class="row"><button data-act="editp">עדכון האפיון</button></div>`;
+}
+function profile(){
+  const x=PROFILE[S.pi],cur=S.p[x.k];
+  lead('היכרות קצרה',`שאלה ${S.pi+1} מתוך ${PROFILE.length}`,1,S.pi/PROFILE.length*100);seeds(1);
+  $('app').innerHTML=`<h2 tabindex="-1">${x.q}</h2><p class="mute">${x.why}</p><div class="opts">${x.o.map(([k,t])=>`<button data-p="${k}" aria-pressed="${x.multi?(cur||[]).includes(k):cur===k}">${t}</button>`).join('')}</div>
+  <div class="row">${S.pi?'<button class="link" data-act="pback">חזרה</button>':''}${x.multi||cur!=null?'<button class="go" data-act="pnext">המשך</button>':''}</div>`;
+}
+function quiz(){
+  if(!ready()){S.v='profile';return draw()}
+  const L=list();S.i=Math.max(0,Math.min(S.i,L.length-1));
+  const q=L[S.i],cat=CATS.find(c=>c[0]===q.c)[1],done=L.filter(x=>x.id in S.a).length,cur=S.a[q.id],note=q.n?.[S.p.ed];
+  lead(cat,`שאלה ${S.i+1} מתוך ${L.length}`,1,done/L.length*100);seeds();
+  $('app').innerHTML=`<h2 tabindex="-1">${q.q}</h2>${q.h?`<p>${q.h}</p>`:''}${note?`<p class="note"><b>לפי המנהג שלך:</b> ${note}</p>`:''}
+  <p class="mute">עד כמה זה חלק מהחיים שלך היום?</p>
+  <div class="scale">${ANS.map(([k,t])=>`<button data-a="${k}" aria-pressed="${cur===k}">${t}</button>`).join('')}</div>
+  <div class="row">${ALT.map(([k,t])=>`<button data-a="${k}" aria-pressed="${cur===k}">${t}</button>`).join('')}</div>
+  <details><summary>אילו מצוות יש כאן?</summary><ul>${mm(q).map(m=>`<li>${m[0]} <span class="mute">(${TYPE[m[2]]}; ${m[1]})</span></li>`).join('')}</ul></details>
+  <div class="row"><button class="link" data-act="back">${S.i?'לשאלה הקודמת':'חזרה לאפיון'}</button>${S.i<L.length-1?'<button class="link" data-act="next">דילוג</button>':''}${done?'<button class="link" data-go="result">לתמונה שלי עד עכשיו</button>':''}</div>`;
+}
+function picks(L){
+  const c=L.filter(q=>S.a[q.id]>=0&&S.a[q.id]<=3&&!S.plan[q.id]&&!S.skip.includes(q.id)),rank=q=>({2:0,3:1,0:2,1:3})[S.a[q.id]]+(q.k?0:q.x?.3:.6);
+  c.sort((a,b)=>rank(a)-rank(b));const out=[],used=new Set;
+  for(const q of c)if(out.length<3&&!used.has(q.c)){out.push(q);used.add(q.c)}
+  for(const q of c)if(out.length<3&&!out.includes(q))out.push(q);
+  return out;
+}
+function calc(){
+  const L=list(),z=()=>({k:0,p:0,t:0}),r={a:z(),l:z(),e:z(),r:z(),mk:z(),ch:z(),L};
+  for(const q of L){const v=S.a[q.id];if(v===undefined||v===-1)continue;for(const m of mm(q)){for(const g of m[2]==='r'?['r']:[LAND.includes(q.id)?'e':m[2],['money','people'].includes(q.c)||['horim','shear','maake'].includes(q.id)?'ch':'mk']){const o=r[g];o.t++;if(v===4)o.k++;else if(v>1)o.p++}}}
+  r.k=r.a.k+r.l.k+r.e.k;r.p=r.a.p+r.l.p+r.e.p;r.t=r.a.t+r.l.t+r.e.t;r.n=L.filter(q=>q.id in S.a).length;return r;
+}
+const ring=(o,c,t)=>{const C=2*Math.PI*44,k=o.t?o.k/o.t*C:0,p=o.t?o.p/o.t*C:0;return`<div><svg viewBox="0 0 110 110" role="img" aria-label="${t}: ${pc(o.k,o.t)}%"><g fill="none" stroke-width="13" transform="rotate(-90 55 55)"><circle cx="55" cy="55" r="44" stroke="var(--s1)"/><circle cx="55" cy="55" r="44" stroke="var(--${c})" opacity=".42" stroke-dasharray="${k+p} ${C}"/><circle cx="55" cy="55" r="44" stroke="var(--${c})" stroke-dasharray="${k} ${C}"/></g><text x="55" y="64" direction="ltr">${o.t?pc(o.k,o.t)+'%':'-'}</text></svg><b>${t}</b><br><span class="mute">${o.k} מתוך ${o.t}</span></div>`};
+function result(){
+  if(!ready()||!Object.keys(S.a).length){lead('איפה אני עומד','הדשבורד הזה נפתח אחרי שאלון העומק.',1);seeds(1);$('app').innerHTML=`<h2>עוד אין תשובות</h2><p>אפשר לחזור לכאן בכל שלב באמצע השאלון, והתמונה תתמלא.</p><button class="go" data-go="${ready()?'quiz':'can'}">${ready()?'לשאלון העומק':'להיכרות הקצרה'}</button>`;return}
+  const r=calc(),L=r.L,A=able();
+  lead(r.k>1?`${r.k} מצוות כבר קבועות בחיים שלך`:r.k?'מצווה אחת כבר קבועה בחיים שלך':'הדרך שלך מתחילה כאן',`${r.k?`אלה ${pc(r.k,r.t)}% מתוך ${r.t} מצוות מן התורה ששייכות לך וענית עליהן. `:''}${r.p?`בעוד ${r.p} כבר יש קיום חלקי, וגם זה שווה הרבה.`:'כל מצווה אחת היא עולם שלם, ומתחילים מאחת.'}`,0,r.n/L.length*100);seeds();
+  const C=CATS.map(([k,t])=>{const o={k:0,p:0,t:0,c:k,n:t};for(const q of L)if(q.c===k&&S.a[q.id]>=0){const z=mm(q).length,v=S.a[q.id];o.t+=z;if(v===4)o.k+=z;else if(v>1)o.p+=z}return o}).filter(o=>o.t);
+  const bars=C.map(o=>`<div class="cat"><b>${o.n}</b><div class="track"><i style="width:${o.k/o.t*100}%;background:var(--${HUE[o.c]})"></i><i style="width:${o.p/o.t*100}%;background:var(--${HUE[o.c]});opacity:.42"></i></div><span>${pc(o.k,o.t)}%</span></div>`).join('');
+  const by=[...C].sort((a,b)=>b.k/b.t-a.k/a.t),top=by[0],low=by[by.length-1],near=L.filter(q=>S.a[q.id]===3),dk=L.filter(q=>S.a[q.id]===0),sur=L.filter(q=>q.x&&S.a[q.id]>=3).slice(0,5),I=[];
+  if(top&&top.k)I.push(`<b>התחום החזק שלך: ${top.n}.</b> ${pc(top.k,top.t)}% בקיום קבוע. כדאי לשמור עליו כעוגן.`);
+  if(low&&low!==top&&low.k<low.t)I.push(`<b>המקום לצמוח בו: ${low.n}.</b> כאן גם צעד אחד קטן ישנה את התמונה.`);
+  if(near.length)I.push(`<b>כמעט שם:</b> ${near.slice(0,4).map(q=>q.q).join(' · ')}. אלה כבר מתקיימות לרוב, ולכן הכי קל להפוך אותן לקבועות.`);
+  if(sur.length)I.push(`<b>אולי לא ידעת שגם אלה מצוות:</b> ${sur.map(q=>q.q).join(' · ')}.`);
+  if(dk.length)I.push(`<b>שווה בירור עם רב:</b> ${dk.slice(0,4).map(q=>q.q).join(' · ')}.`);
+  const P=picks(L),plan=Q.filter(q=>S.plan[q.id]);
+  const st=q=>`<li><i class="dot" style="background:var(--s${Math.max(1,S.a[q.id])})"></i><b>${q.q}</b>: ${NAME[S.a[q.id]]}<br><span class="mute">${mm(q).map(m=>`${m[0]} (${m[1]})`).join(' · ')}</span></li>`;
+  const two=q=>`<p><b>שבועיים ראשונים:</b> ${q.s[0]}</p><p><b>שבועיים הבאים:</b> ${q.s[1]}</p>`;
+  $('app').innerHTML=`${r.n<L.length?`<div class="note">ענית על ${r.n} מתוך ${L.length} שאלות. <button class="link" data-act="resume">להשלים את השאר</button></div>`:''}
+  <div class="note"><b>האחוזים הם נקודת מוצא, לא ציון.</b> אף אדם לא מקיים הכול, ולכל מצווה יש ערך בפני עצמה. "לא עליך המלאכה לגמור, ולא אתה בן חורין ליבטל ממנה" (אבות ב, טז).</div>
+  <h2>לפי סוג המצווה</h2><div class="gauges">${ring(r.a,'red','עשה')}${ring(r.l,'grape','לא תעשה')}${ring(r.e,'olive','תלויות בארץ')}${ring(r.mk,'fig','בין אדם למקום')}${ring(r.ch,'honey','בין אדם לחברו')}${ring(r.r,'s3','דרבנן והנהגות')}</div>
+  <p class="mute">צבע מלא: קיום קבוע. צבע בהיר: לרוב או לפעמים. אותן מצוות מן התורה מחולקות כאן בשתי דרכים. דרבנן והנהגות הן תוספת על תרי״ג, ולכן נספרות בנפרד. השאלון בודק חלק מתוך כ־${A.can} המצוות ששייכות לך.</p>
+  <h2>לפי תחומי חיים</h2><div>${bars}</div>
+  ${I.length?`<h2>תובנות</h2><ul class="ins">${I.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+  ${plan.length?`<h2>תוכנית העבודה שלי</h2><div class="steps">${plan.map((q,i)=>{const d=S.plan[q.id],t=d.includes(today());return`<article><p class="mute">שבועות ${i*4+1} עד ${i*4+4}</p><h3>${q.q}</h3>${two(q)}<p><b>${d.length}</b> ימים סומנו מתוך 28</p><div class="track"><i style="width:${Math.min(100,d.length/28*100)}%;background:var(--red)"></i></div><div class="row"><button data-day="${q.id}" aria-pressed="${t}">${t?'סומן היום':'קיימתי היום'}</button><button class="link" data-del="${q.id}">הסרה</button></div></article>`}).join('')}</div><p class="mute">כדי לא לכתוב בשבת ובחג, מסמנים אחרי צאתם או מדלגים.</p>`
+  :P.length?`<h2>תוכנית עבודה ל־12 שבועות</h2><p>${P.length===1?'מצווה אחת':P.length===2?'שתי מצוות':'שלוש מצוות'}, אחת בכל פעם, ארבעה שבועות לכל אחת. אפשר להחליף כל הצעה.</p><div class="steps">${P.map((q,i)=>`<article><p class="mute">שבועות ${i*4+1} עד ${i*4+4}</p><h3>${q.q}</h3>${two(q)}<div class="row"><button class="link" data-skip="${q.id}">להחליף הצעה</button></div></article>`).join('')}</div><button class="go" data-act="take">זו התוכנית שלי</button>`
+  :S.skip.length?'<p>עברת על כל ההצעות. <button class="link" data-act="unskip">להציג אותן שוב</button></p>':''}
+  <h2>כל התשובות</h2><div>${CATS.map(([k,t])=>{const x=L.filter(q=>q.c===k&&q.id in S.a);return x.length?`<details><summary>${t}</summary><ul>${x.map(st).join('')}</ul></details>`:''}).join('')}</div>
+  <div class="row"><button data-act="copyr">העתקת הסיכום</button><button data-act="first">מעבר חוזר על התשובות</button><span role="status" id="st"></span></div><textarea id="out" hidden readonly aria-label="טקסט להעתקה"></textarea>`;
+}
+function src(){
+  const n=Object.values(S.ok).filter(Boolean).length;
+  lead('לעיון הרב',`כל השאלות, המקורות ותנאי התחולה. אושרו ${n} מתוך ${Q.length}.`,1,n/Q.length*100);seeds(1);
+  $('app').innerHTML=`<p>אפשר לסמן מה תקין ולכתוב הערה ליד כל שאלה. ההערות נשמרות במכשיר הזה בלבד, ובסוף מעתיקים ושולחים אותן.</p>
+  <div class="note"><b>להכרעת הרב:</b> לפי איזה מניין סופרים (הרמב״ם, החינוך או אחר); איך להציג נשים שמקיימות מצוות שהן פטורות מהן; האם לספור כמצוות עשה מצוות שחיובן היום מדרבנן, כמו חלה ותרומות; והאם לשאול על נושאים שהושארו בכוונה בחוץ: פרייה ורבייה, איסורי עריות ואיסורי נישואין של כוהנים.</div>
+  <div class="row"><button class="go" data-act="copyn">העתקת כל ההערות</button><span role="status" id="st"></span></div><textarea id="out" hidden readonly aria-label="טקסט להעתקה"></textarea>
+  ${CATS.map(([k,t])=>`<h2>${t}</h2><div>${Q.filter(q=>q.c===k).map(q=>`<div class="sr"><div><h3>${q.q}</h3>${q.h?`<p class="mute">${q.h}</p>`:''}<ul>${(typeof q.m==='function'?[...q.m({g:'m'}),...q.m({g:'f'})]:q.m).map(m=>`<li>${m[0]} <span class="mute">(${TYPE[m[2]]}; ${m[1]})</span></li>`).join('')}</ul>${q.w?`<p><b>מוצגת ל:</b> ${q.w.t}</p>`:''}${q.n?Object.entries(q.n).map(([e,z])=>`<p><b>${PROFILE[2].o.find(o=>o[0]===e)[1]}:</b> ${z}</p>`).join(''):''}<p class="mute">הצעות: ${q.s.join(' / ')}</p></div><div><label class="ck"><input type="checkbox" id="ok-${q.id}" data-ok="${q.id}" ${S.ok[q.id]?'checked':''}>נבדק ותקין</label><textarea id="n-${q.id}" data-n="${q.id}" aria-label="הערה על ${esc(q.q)}" placeholder="הערה או תיקון">${esc(S.notes[q.id]||'')}</textarea></div></div>`).join('')}</div>`).join('')}`;
+}
+const V={home,can,profile,quiz,result,src};
+function draw(top){V[S.v]();nav();save();if(top){scrollTo(0,0);$('app').querySelector('h2[tabindex]')?.focus({preventScroll:true})}}
+async function copy(t){try{await navigator.clipboard.writeText(t);$('st').textContent='הועתק'}catch(e){const o=$('out');o.hidden=false;o.value=t;o.focus();o.select();$('st').textContent='אפשר להעתיק מהתיבה'}}
+function firstOpen(){const L=list(),i=L.findIndex(q=>!(q.id in S.a));return i<0?0:i}
+const ACT={
+  pback(){S.pi--},pnext(){const x=PROFILE[S.pi];if(x.multi&&!S.p[x.k])S.p[x.k]=[];if(S.pi<PROFILE.length-1)S.pi++;else S.v='can'},
+  back(){if(S.i)S.i--;else{S.v='profile';S.pi=PROFILE.length-1}},next(){S.i++},
+  resume(){S.v='quiz';S.i=firstOpen()},take(){picks(list()).forEach(q=>S.plan[q.id]=[])},
+  editp(){S.v='profile';S.pi=0},first(){S.v='quiz';S.i=0},unskip(){S.skip=[]},
+  wipe(){const k=S;S=blank();S.notes=k.notes;S.ok=k.ok}
+};
+addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go){if(d.go==='quiz'){S.v=ready()?'quiz':'profile';if(S.v==='quiz')S.i=firstOpen()}else S.v=d.go;return draw(1)}
+  if(d.p){const x=PROFILE[S.pi];if(x.multi){const s=new Set(S.p[x.k]||[]);s.has(d.p)?s.delete(d.p):s.add(d.p);S.p[x.k]=[...s];return draw()}S.p[x.k]=d.p;ACT.pnext();return draw(1)}
+  if(d.a){const L=list();S.a[L[S.i].id]=+d.a;if(S.i<L.length-1)S.i++;else S.v='result';return draw(1)}
+  if(d.skip){S.skip.push(d.skip);return draw()}if(d.del){delete S.plan[d.del];return draw()}
+  if(d.day){const a=S.plan[d.day],t=today(),i=a.indexOf(t);i<0?a.push(t):a.splice(i,1);return draw()}
+  if(d.act==='ask'){$('sure').hidden=false;return}if(d.act==='nowipe'){$('sure').hidden=true;return}
+  if(d.act==='copyr'){const r=calc();return copy(['תרי״ג שלי: סיכום',`קיום קבוע: ${r.k} מתוך ${r.t} (${pc(r.k,r.t)}%)`,`עשה: ${r.a.k}/${r.a.t}, לא תעשה: ${r.l.k}/${r.l.t}, תלויות בארץ: ${r.e.k}/${r.e.t}`,...CATS.flatMap(([k,t])=>{const x=r.L.filter(q=>q.c===k&&q.id in S.a);return x.length?['',t,...x.map(q=>`- ${q.q}: ${NAME[S.a[q.id]]}`)]:[]})].join('\n'))}
+  if(d.act==='copyn'){const x=Q.filter(q=>S.notes[q.id]?.trim()||S.ok[q.id]);return copy(x.length?['הערות על שאלון תרי״ג שלי',...x.map(q=>`- ${q.q}: ${S.ok[q.id]?'תקין. ':''}${S.notes[q.id]||''}`)].join('\n'):'עדיין אין הערות')}
+  if(ACT[d.act]){ACT[d.act]();draw(1)}
+});
+addEventListener('input',e=>{const d=e.target.dataset;if(d.n){S.notes[d.n]=e.target.value;save()}if(d.ok){S.ok[d.ok]=e.target.checked;save();const n=Object.values(S.ok).filter(Boolean).length;$('lead').querySelector('p').textContent=`כל השאלות, המקורות ותנאי התחולה. אושרו ${n} מתוך ${Q.length}.`;$('bar').firstElementChild.style.width=n/Q.length*100+'%'}});
+const start=d=>{try{const o=d?.v?d:JSON.parse(localStorage.getItem(KEY)||'null');if(o&&V[o.v])S={...blank(),...o}}catch(e){if(d?.v)S={...blank(),...d}}draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
