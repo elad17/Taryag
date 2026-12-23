@@ -36,11 +36,23 @@ nav{display:flex;gap:4px 18px;flex-wrap:wrap}nav button.link{min-height:44px;fon
 #top button{margin-top:22px;border-color:#fff}#top .go{background:#fff;color:#7a0c29}#top button.link{border:0}
 #top.small .w{grid-template-columns:minmax(0,1fr) 104px;padding-block:12px}#top.small #pom{height:112px}#top.small h1{font-size:28px}#top.small p{margin-top:4px;font-size:16px}
 #bar{height:8px;background:#5b081e}#bar i{display:block;height:100%;background:#ffb3a5;transition:width .25s}
-@media(max-width:600px){#top .w{grid-template-columns:minmax(0,1fr)}#top #pom{max-height:270px;order:-1}#top.small #pom{order:0}}
+@media(max-width:600px){#top .w{grid-template-columns:minmax(0,1fr)}#top #pom{max-height:270px;order:-1}#top.small #pom{order:0}
+nav{flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none;width:100%}nav button.link{flex:none}
+#top.dashed .w{gap:20px;padding-block:18px 26px}#top.dashed h1{font-size:34px}#top.dashed p{margin-top:8px;font-size:17px}#top.dashed button{margin-top:14px}}
+#panel{background:var(--bg);color:var(--ink);border-radius:22px;padding:clamp(16px,3vw,26px);box-shadow:0 18px 0 #6d0a24;display:grid;gap:16px}
+#panel p,#top #panel p{margin:0;color:inherit;font-size:16px}#panel .tag{justify-self:start;background:var(--honey);color:#2b0911;border-radius:99px;padding:3px 14px;font-weight:700;font-size:15px}
+.big{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:18px;align-items:center}.big svg{width:100%;display:block}.big text{font:800 31px Frank,David,serif;fill:var(--ink);text-anchor:middle}.big b{font:700 23px/1.2 Frank,David,serif;display:block;margin-bottom:4px}
+#panel .cat{grid-template-columns:minmax(0,104px) minmax(0,1fr) 44px;gap:10px;padding-block:4px;font-size:16px}#panel .cat .track{grid-column:auto;grid-row:auto;height:16px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.duo div{border-radius:14px;padding:12px 14px;color:#fff;line-height:1.35}.duo b{display:block;font-size:18px}.next{border-top:1px solid var(--line);padding-top:14px}
+@media(min-width:601px) and (max-width:900px){#top.dashed .w{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}#top.dashed h1{font-size:36px}}
+@keyframes grow{from{width:0}}@keyframes ringin{from{stroke-dasharray:0 999}}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.anim .track i{animation:grow 1.1s .25s cubic-bezier(.2,.8,.2,1) backwards}.anim .big circle[stroke-dasharray]{animation:ringin 1.3s .15s cubic-bezier(.2,.8,.2,1) backwards}.anim .duo div,.anim .next{animation:up .5s 1s backwards}.anim .duo div+div{animation-delay:1.15s}.anim .next{animation-delay:1.3s}
+.show{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}.show article{border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px;align-content:start}.show .n{font:800 52px/1 Frank,David,serif;color:var(--red)}
+.wk{display:grid;grid-template-columns:100px minmax(0,1fr);gap:4px 12px;align-items:center}.wk span{font-size:15px}.wk i{display:block;border-radius:8px;padding:8px 12px;color:#fff;font-style:normal;font-size:16px;line-height:1.3}
 </style>
 <header><div class="w"><b>תרי״ג שלי</b><nav id="nav"></nav></div></header>
-<section id="top"><div class="w"><div id="lead"><h1>כמה מתרי״ג המצוות אפשר לקיים היום?</h1><p>שבע שאלות קצרות, ומיד רואים אילו מצוות שייכות לך. בלי הרשמה: התשובות נשמרות רק במכשיר הזה.</p></div>
-<svg id="pom" viewBox="0 0 400 400" role="img" aria-label="רימון פתוח. כל גרעין הוא מצווה מהשאלון"><path d="M152 78 138 14l34 26 28-34 28 34 34-26-14 64z" fill="#d93a50"/><path d="M200 6v72h48l14-64-34 26z" fill="#b32640"/><path d="M200 60c104-14 172 62 168 158-4 98-76 168-168 168S36 316 32 218C28 122 96 46 200 60z" fill="#d93a50"/><path d="M200 60c104-14 172 62 168 158-4 98-76 168-168 168 80-28 124-92 124-170 0-76-44-138-124-156z" fill="#b32640"/><path d="M64 176c6-34 26-62 56-78" stroke="#f58a8d" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M200 94c78-10 134 46 132 124-3 78-58 134-132 134S71 296 68 218c-2-78 54-134 132-124z" fill="#ffe9d6"/><g id="seeds"></g></svg></div><div id="bar"><i style="width:0"></i></div></section>
+<section id="top"><div class="w"><div id="lead"><h1>איפה אני עומד בתרי״ג המצוות?</h1><p>שבע שאלות קצרות, ומיד רואים אילו מצוות שייכות לך. בלי הרשמה: התשובות נשמרות רק במכשיר הזה.</p></div>
+<div id="panel" hidden></div><svg id="pom" viewBox="0 0 400 400" role="img" aria-label="רימון פתוח. כל גרעין הוא מצווה מהשאלון"><path d="M152 78 138 14l34 26 28-34 28 34 34-26-14 64z" fill="#d93a50"/><path d="M200 6v72h48l14-64-34 26z" fill="#b32640"/><path d="M200 60c104-14 172 62 168 158-4 98-76 168-168 168S36 316 32 218C28 122 96 46 200 60z" fill="#d93a50"/><path d="M200 60c104-14 172 62 168 158-4 98-76 168-168 168 80-28 124-92 124-170 0-76-44-138-124-156z" fill="#b32640"/><path d="M64 176c6-34 26-62 56-78" stroke="#f58a8d" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M200 94c78-10 134 46 132 124-3 78-58 134-132 134S71 296 68 218c-2-78 54-134 132-124z" fill="#ffe9d6"/><g id="seeds"></g></svg></div><div id="bar"><i style="width:0"></i></div></section>
 <style>
 main{padding-block:clamp(24px,4vw,48px) 60px;min-height:46vh}main>.w>*+*{margin-top:18px}
 .opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.opts button{text-align:start;min-height:56px}
@@ -63,7 +75,7 @@ footer{background:var(--soft);padding-block:24px}footer p{font-size:15px}
 .band2{background:#8c1030;color:#fff;border-radius:16px;padding:26px}.band2 p{margin:10px 0 18px}.band2 button{background:#fff;color:#7a0c29;border-color:#fff}
 </style>
 <main><div class="w" id="app"></div></main>
-<footer><div class="w"><p>טיוטה שממתינה לבדיקת רב. האתר נועד ללימוד ולהיכרות. הוא אינו פוסק הלכה, ואינו מודד את ערכו של אדם. בכל שאלה מעשית פונים לרב.</p></div></footer>
+<footer><div class="w"><p>טיוטה שממתינה לבדיקת רב. האתר נועד ללימוד ולהיכרות. הוא אינו פוסק הלכה, ואינו מודד את ערכו של אדם. בכל שאלה מעשית פונים לרב.</p><button class="link" data-go="src">לעיון הרב: כל השאלות והמקורות</button></div></footer>
 <script src="data.js"></script>
 <script>
 {
@@ -103,18 +115,34 @@ function seeds(all){
   $('seeds').innerHTML=c.map((v,i)=>{const d=118*Math.sqrt((i+.5)/n),t=i*2.39996,x=200+d*Math.cos(t),y=222+d*Math.sin(t);
     return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(t*57.3+90).toFixed(0)}) scale(${(r/10).toFixed(2)})"><path d="M0-9C6-6 8 0 7 4 5 10-5 10-7 4-8 0-6-6 0-9z" fill="${col[v]}"/>${v>1?'<ellipse cx="-2.5" cy="1" rx="1.6" ry="3" fill="#fff" opacity=".45"/>':''}</g>`}).join('');
 }
-function lead(t,p,small,pct){$('top').className=small?'small':'';$('lead').innerHTML=`<h1>${t}</h1><p>${p}</p>`;$('bar').firstElementChild.style.width=(pct||0)+'%'}
+function lead(t,p,small,pct){$('top').className=small?'small':'';$('panel').hidden=true;$('pom').style.display='';$('lead').innerHTML=`<h1>${t}</h1><p>${p}</p>`;$('bar').firstElementChild.style.width=(pct||0)+'%'}
+// הדשבורד שבראש הדף: אותו רכיב לדוגמה בעמוד הפתיחה ולתוצאה האמיתית
+function panel(o){
+  const C=2*Math.PI*46,f=x=>x/o.t*C,b=(n,k,p,t,c)=>`<div class="cat"><b>${n}</b><div class="track"><i style="width:${k/t*100}%;background:var(--${c})"></i><i style="width:${p/t*100}%;background:var(--${c});opacity:.42"></i></div><span>${pc(k,t)}%</span></div>`;
+  $('top').className='dashed';$('pom').style.display='none';$('panel').hidden=false;
+  $('panel').innerHTML=`${o.demo?'<span class="tag">דוגמה להמחשה</span>':''}<div class="big"><svg viewBox="0 0 120 120" role="img" aria-label="${pc(o.k,o.t)} אחוז בקיום קבוע"><g fill="none" stroke-width="14" transform="rotate(-90 60 60)"><circle cx="60" cy="60" r="46" stroke="var(--s1)"/><circle cx="60" cy="60" r="46" stroke="var(--s2)" stroke-dasharray="${f(o.k+o.p)} ${C}"/><circle cx="60" cy="60" r="46" stroke="var(--red)" stroke-dasharray="${f(o.k)} ${C}"/></g><text x="60" y="71" direction="ltr" id="pct">${pc(o.k,o.t)}%</text></svg><div><b>${o.demo?'כאן אני עומד היום':'כבר קבוע אצלי'}</b><p>${o.k} מתוך ${o.t} מצוות בקיום קבוע, ועוד ${o.p} בקיום חלקי</p></div></div>
+  <div>${o.rows.filter(r=>r[3]).map(r=>b(...r)).join('')}</div>
+  ${o.top||o.low?`<div class="duo">${o.top?`<div style="background:#566d1f">החוזק שלי<b>${o.top}</b></div>`:''}${o.low?`<div style="background:#6b3587">כדאי להתחזק<b>${o.low}</b></div>`:''}</div>`:''}${o.next?`<p class="next"><b>הצעד הבא:</b> ${o.next}</p>`:''}`;
+}
+function count(){
+  const e=$('pct');if(!e||$('panel').hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const n=parseInt(e.textContent),t0=performance.now(),f=t=>{const x=Math.min(1,(t-t0)/1300);e.textContent=Math.round(n*(1-(1-x)**3))+'%';if(x<1&&e.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f);
+}
 function nav(){
   const v=[['home','התחלה'],['can','מה אני יכול'],['quiz','שאלון עומק'],['result','איפה אני עומד'],['src','לעיון הרב']];
   $('nav').innerHTML=v.map(([k,t])=>`<button class="link" data-go="${k}" aria-current="${S.v===k||(k==='can'&&S.v==='profile')}">${t}</button>`).join('');
 }
 function home(){
   const n=Object.keys(S.a).length,r=ready();
-  lead('כמה מתרי״ג המצוות אפשר לקיים היום?','שבע שאלות קצרות, ומיד רואים אילו מצוות שייכות לך. בלי הרשמה: התשובות נשמרות רק במכשיר הזה.');
-  $('lead').insertAdjacentHTML('beforeend',`<div class="row"><button class="go" data-go="${n?'result':'can'}">${n?'לתמונה שלי':r?'לדשבורד שלי':S.pi?'להמשיך מאיפה שעצרתי':'מתחילים'}</button></div>`);
-  seeds(1);
-  $('app').innerHTML=`<h2>איך זה עובד</h2><div class="steps"><article><h3>היכרות קצרה</h3><p>כהן, לוי או ישראל, עדה, מקום מגורים, משפחה ובית. כדקה.</p></article><article><h3>מה אני יכול</h3><p>דשבורד ראשון: כמה מתוך 613 שייכות לך היום, וכמה לא ולמה.</p></article><article><h3>איפה אני עומד</h3><p>שאלון עומק על אורח החיים, אחוזי קיום, תובנות ותוכנית עבודה ל־12 שבועות.</p></article></div>
-  <p>חלק גדול מהמצוות תלוי בבית המקדש, במלך או בכהונה, ולכן אי אפשר לקיים היום את כל 613. זו לא חולשה של אף אחד.</p>
+  lead('איפה אני עומד בתרי״ג המצוות?','עונים על שאלון קצר ומקבלים תמונה אישית: מה כבר חזק, במה להתחזק ומה הצעד הבא.');
+  $('lead').insertAdjacentHTML('beforeend',`<div class="row"><button class="go" data-go="${n?'result':'can'}">${n?'לתמונה שלי':r?'לדשבורד שלי':S.pi?'להמשיך מאיפה שעצרתי':'לגלות איפה אני עומד'}</button></div><p>מתחילים בשבע שאלות. בלי הרשמה, והתשובות נשארות במכשיר שלך.</p>`);
+  panel({demo:1,k:51,t:131,p:38,rows:[['עשה',23,14,52,'red'],['לא תעשה',25,21,71,'grape'],['תלויות בארץ',3,3,8,'olive']],top:'כיבוד הורים וצדקה',low:'מצוות לא תעשה',next:'שעה אחת ביום בלי לשון הרע.'});
+  const W=[['1 עד 4','שמירת הלשון','#8c1030'],['5 עד 8','ברכת המזון','#6b3587'],['9 עד 12','ליל שבת בלי טלפון','#566d1f']];
+  $('app').innerHTML=`<h2>מה מקבלים בדרך</h2><div class="show"><article><h3>כמה מצוות בכלל שייכות לי</h3><div class="n">282</div><p>מתוך 613. השאר תלויות במקדש, בכהונה או במצב החיים, ולכן לא נדרשות ממך היום.</p><div class="seg" aria-hidden="true" style="height:24px"><i style="width:46%;background:var(--red)"></i><i style="width:2.4%;background:var(--fig)"></i><i style="flex:1;background:var(--stone)"></i></div></article>
+  <article><h3>באיזה תחום אני חזק</h3><div>${[['בין אדם לחברו',62,'honey'],['כשרות',55,'olive'],['מועדים',41,'grape'],['שבת',20,'red']].map(([t,x,c])=>`<div class="cat"><b>${t}</b><div class="track"><i style="width:${x}%;background:var(--${c})"></i></div><span>${x}%</span></div>`).join('')}</div></article>
+  <article><h3>תוכנית עבודה ל־12 שבועות</h3><p>מצווה אחת בכל פעם, בצעדים קטנים.</p><div class="wk">${W.map(w=>`<span>שבועות ${w[0]}</span><i style="background:${w[2]}">${w[1]}</i>`).join('')}</div></article></div>
+  <p class="mute">הנתונים בעמוד הזה הם דוגמה להמחשה. אצלך יופיעו הנתונים שלך.</p>
+  <div class="band2"><h2>לא ציון. נקודת התחלה.</h2><p>אף אדם לא מקיים את כל 613. אפשר לגלות כאן שגם דברים שכבר עושים, כמו השבת אבדה או עזרה לחבר, הם מצוות. ומשם ממשיכים צעד אחר צעד.</p><button data-go="${n?'result':'can'}">${n?'לתמונה שלי':'לגלות איפה אני עומד'}</button></div>
   ${n||S.pi?`<div class="row"><button data-act="ask">מחיקת התשובות והתחלה מחדש</button></div><div class="note" id="sure" hidden>למחוק את האפיון, התשובות והתוכנית? הערות הרב יישארו. <button class="link" data-act="wipe">כן, למחוק</button> <button class="link" data-act="nowipe">ביטול</button></div>`:''}`;
 }
 const pc=(a,b)=>b?Math.round(a/b*100):0;
@@ -179,11 +207,12 @@ function result(){
   if(dk.length)I.push(`<b>שווה בירור עם רב:</b> ${dk.slice(0,4).map(q=>q.q).join(' · ')}.`);
   const P=picks(L),plan=Q.filter(q=>S.plan[q.id]);
   const st=q=>`<li><i class="dot" style="background:var(--s${Math.max(1,S.a[q.id])})"></i><b>${q.q}</b>: ${NAME[S.a[q.id]]}<br><span class="mute">${mm(q).map(m=>`${m[0]} (${m[1]})`).join(' · ')}</span></li>`;
+  panel({k:r.k,t:r.t||1,p:r.p,rows:[['עשה',r.a.k,r.a.p,r.a.t,'red'],['לא תעשה',r.l.k,r.l.p,r.l.t,'grape'],['תלויות בארץ',r.e.k,r.e.p,r.e.t,'olive']],top:top&&top.k?top.n:'',low:low&&low!==top&&low.k<low.t?low.n:'',next:(plan[0]||P[0])?.s[0]});
   const two=q=>`<p><b>שבועיים ראשונים:</b> ${q.s[0]}</p><p><b>שבועיים הבאים:</b> ${q.s[1]}</p>`;
   $('app').innerHTML=`${r.n<L.length?`<div class="note">ענית על ${r.n} מתוך ${L.length} שאלות. <button class="link" data-act="resume">להשלים את השאר</button></div>`:''}
   <div class="note"><b>האחוזים הם נקודת מוצא, לא ציון.</b> אף אדם לא מקיים הכול, ולכל מצווה יש ערך בפני עצמה. "לא עליך המלאכה לגמור, ולא אתה בן חורין ליבטל ממנה" (אבות ב, טז).</div>
-  <h2>לפי סוג המצווה</h2><div class="gauges">${ring(r.a,'red','עשה')}${ring(r.l,'grape','לא תעשה')}${ring(r.e,'olive','תלויות בארץ')}${ring(r.mk,'fig','בין אדם למקום')}${ring(r.ch,'honey','בין אדם לחברו')}${ring(r.r,'s3','דרבנן והנהגות')}</div>
-  <p class="mute">צבע מלא: קיום קבוע. צבע בהיר: לרוב או לפעמים. אותן מצוות מן התורה מחולקות כאן בשתי דרכים. דרבנן והנהגות הן תוספת על תרי״ג, ולכן נספרות בנפרד. השאלון בודק חלק מתוך כ־${A.can} המצוות ששייכות לך.</p>
+  <h2>בין אדם למקום ובין אדם לחברו</h2><div class="gauges">${ring(r.mk,'fig','בין אדם למקום')}${ring(r.ch,'honey','בין אדם לחברו')}${ring(r.r,'s3','דרבנן והנהגות')}</div>
+  <p class="mute">צבע מלא: קיום קבוע. צבע בהיר: לרוב או לפעמים. דרבנן והנהגות הן תוספת על תרי״ג, ולכן נספרות בנפרד. השאלון בודק חלק מתוך כ־${A.can} המצוות ששייכות לך.</p>
   <h2>לפי תחומי חיים</h2><div>${bars}</div>
   ${I.length?`<h2>תובנות</h2><ul class="ins">${I.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
   ${plan.length?`<h2>תוכנית העבודה שלי</h2><div class="steps">${plan.map((q,i)=>{const d=S.plan[q.id],t=d.includes(today());return`<article><p class="mute">שבועות ${i*4+1} עד ${i*4+4}</p><h3>${q.q}</h3>${two(q)}<p><b>${d.length}</b> ימים סומנו מתוך 28</p><div class="track"><i style="width:${Math.min(100,d.length/28*100)}%;background:var(--red)"></i></div><div class="row"><button data-day="${q.id}" aria-pressed="${t}">${t?'סומן היום':'קיימתי היום'}</button><button class="link" data-del="${q.id}">הסרה</button></div></article>`}).join('')}</div><p class="mute">כדי לא לכתוב בשבת ובחג, מסמנים אחרי צאתם או מדלגים.</p>`
@@ -201,7 +230,7 @@ function src(){
   ${CATS.map(([k,t])=>`<h2>${t}</h2><div>${Q.filter(q=>q.c===k).map(q=>`<div class="sr"><div><h3>${q.q}</h3>${q.h?`<p class="mute">${q.h}</p>`:''}<ul>${(typeof q.m==='function'?[...q.m({g:'m'}),...q.m({g:'f'})]:q.m).map(m=>`<li>${m[0]} <span class="mute">(${TYPE[m[2]]}; ${m[1]})</span></li>`).join('')}</ul>${q.w?`<p><b>מוצגת ל:</b> ${q.w.t}</p>`:''}${q.n?Object.entries(q.n).map(([e,z])=>`<p><b>${PROFILE[2].o.find(o=>o[0]===e)[1]}:</b> ${z}</p>`).join(''):''}<p class="mute">הצעות: ${q.s.join(' / ')}</p></div><div><label class="ck"><input type="checkbox" id="ok-${q.id}" data-ok="${q.id}" ${S.ok[q.id]?'checked':''}>נבדק ותקין</label><textarea id="n-${q.id}" data-n="${q.id}" aria-label="הערה על ${esc(q.q)}" placeholder="הערה או תיקון">${esc(S.notes[q.id]||'')}</textarea></div></div>`).join('')}</div>`).join('')}`;
 }
 const V={home,can,profile,quiz,result,src};
-function draw(top){V[S.v]();nav();save();if(top){scrollTo(0,0);$('app').querySelector('h2[tabindex]')?.focus({preventScroll:true})}}
+function draw(top){document.body.classList.toggle('anim',!!top);V[S.v]();if(top)count();nav();save();if(top){scrollTo(0,0);$('app').querySelector('h2[tabindex]')?.focus({preventScroll:true})}}
 async function copy(t){try{await navigator.clipboard.writeText(t);$('st').textContent='הועתק'}catch(e){const o=$('out');o.hidden=false;o.value=t;o.focus();o.select();$('st').textContent='אפשר להעתיק מהתיבה'}}
 function firstOpen(){const L=list(),i=L.findIndex(q=>!(q.id in S.a));return i<0?0:i}
 const ACT={
@@ -224,7 +253,7 @@ addEventListener('click',e=>{
   if(ACT[d.act]){ACT[d.act]();draw(1)}
 });
 addEventListener('input',e=>{const d=e.target.dataset;if(d.n){S.notes[d.n]=e.target.value;save()}if(d.ok){S.ok[d.ok]=e.target.checked;save();const n=Object.values(S.ok).filter(Boolean).length;$('lead').querySelector('p').textContent=`כל השאלות, המקורות ותנאי התחולה. אושרו ${n} מתוך ${Q.length}.`;$('bar').firstElementChild.style.width=n/Q.length*100+'%'}});
-const start=d=>{try{const o=d?.v?d:JSON.parse(localStorage.getItem(KEY)||'null');if(o&&V[o.v])S={...blank(),...o}}catch(e){if(d?.v)S={...blank(),...d}}draw()};
+const start=d=>{try{const o=d?.v?d:JSON.parse(localStorage.getItem(KEY)||'null');if(o&&V[o.v])S={...blank(),...o}}catch(e){if(d?.v)S={...blank(),...d}}draw(1)};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>
